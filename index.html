@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>sri krishna veg</title>
+    <meta name="claude:search"
+        content="A three-page website for a sample restaurant called Tamarind Table: a home page with about and offerings, a menu in columns, and a location page. Pastel sand, cream, pale white and red restaurant site.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Karla:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fdfaf4;
+            --cream: #f8eedb;
+            --sand: #ead7b7;
+            --ink: #4a342a;
+            --red: #a8322d;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media (prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #251c17;
+                --cream: #332720;
+                --sand: #4a392c;
+                --ink: #f6ead7;
+                --red: #f09a90;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #251c17;
+            --cream: #332720;
+            --sand: #4a392c;
+            --ink: #f6ead7;
+            --red: #f09a90;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 1.05rem/1.6 Karla, system-ui, sans-serif
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Fraunces, Georgia, serif;
+            line-height: 1.15;
+            color: var(--red);
+            margin: 0 0 .75rem
+        }
+
+        .wrap {
+            max-width: 68rem;
+            margin: auto;
+            padding: 0 1.25rem
+        }
+
+        nav {
+            background: var(--sand)
+        }
+
+        nav .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: .75rem;
+            padding-top: 1rem;
+            padding-bottom: 1rem
+        }
+
+        nav a {
+            color: var(--ink);
+            text-decoration: none;
+            margin-right: 1.25rem;
+            padding-bottom: .2rem;
+            border-bottom: 3px solid transparent
+        }
+
+        nav a[aria-current] {
+            border-color: var(--red);
+            font-weight: 700
+        }
+
+        .hero {
+            background: var(--cream);
+            text-align: center;
+            padding: 4.5rem 1.25rem;
+            border-radius: 0 0 50% 50%/0 0 3rem 3rem
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 7vw, 4.2rem)
+        }
+
+        h2 {
+            font-size: 2rem
+        }
+
+        section {
+            padding-top: 3rem
+        }
+
+        .cols {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+            gap: 1.25rem
+        }
+
+        .box {
+            background: var(--cream);
+            border-top: 4px solid var(--red);
+            border-radius: .5rem;
+            padding: 1.25rem
+        }
+
+        .box p {
+            margin: 0 0 1.1rem
+        }
+
+        main {
+            min-height: 65vh
+        }
+
+        footer {
+            margin-top: 3rem;
+            background: var(--sand);
+            text-align: center;
+            padding: 1.5rem
+        }
+
+        [hidden] {
+            display: none
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="wrap"><strong>sri krishna veg ki website</strong><span><a href="#home">Home</a><a href="#menu">Menu</a><a
+                    href="#location">Location</a></span></div>
+    </nav>
+    <main>
+        <div data-page="home">
+            <div class="hero">
+                <h1>Home cooking, served warm</h1>
+                <p>Slow-simmered curries, crisp dosas and sweets made fresh each morning.</p>
+            </div>
+            <div class="wrap">
+                <section>
+                    <h2>About us</h2>
+                    <p>Tamarind Table is a family-style kitchen where recipes are cooked the unhurried way. We grind our
+                        own spices, make our batters daily and keep a table ready for anyone who is hungry.</p>
+                </section>
+                <section>
+                    <h2>What we serve</h2>
+                    <div class="cols">
+                        <div class="box">
+                            <h3>Breakfast and snacks</h3>
+                            <p>Dosas, idlis, vadas and hot filter coffee.</p>
+                        </div>
+                        <div class="box">
+                            <h3>Hearty meals</h3>
+                            <p>Vegetarian and non-vegetarian curries, biryani and breads.</p>
+                        </div>
+                        <div class="box">
+                            <h3>Sweets and drinks</h3>
+                            <p>Gulab jamun, payasam, lassi and fresh lime soda.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div data-page="menu" class="wrap" hidden>
+            <section>
+                <h1>Our menu</h1>
+                <div class="cols" id="list"></div>
+            </section>
+        </div>
+        <div data-page="location" class="wrap" hidden>
+            <section>
+                <h1>Find us</h1>
+                <div class="cols">
+                    <div class="box">
+                        <h3>Address</h3>
+                        <p>12 Example Street<br>Your City</p>
+                        <h3>Hours</h3>
+                        <p>Every day, 8 am to 10 pm</p>
+                        <h3>Phone</h3>
+                        <p>Add your number here</p>
+                    </div>
+                    <div class="box">
+                        <h3>Getting here</h3>
+                        <p>Add a nearby landmark, bus or metro stop and parking details here.</p>
+                        <p>A map link will go here once you share the real address.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>Tamarind Table. Sample website with placeholder details.</footer>
+    <script>
+        const menu = {
+            "Starters": [["Paneer tikka", "Char-grilled cottage cheese in spiced yoghurt"], ["Chicken 65", "Crisp fried chicken with curry leaves and chilli"], ["Tomato shorba", "Light, peppery tomato soup"]],
+            "Snacks": [["Masala dosa", "Crisp rice crêpe filled with spiced potato"], ["Idli and vada", "Served with sambar and coconut chutney"], ["Onion pakora", "Crunchy gram-flour fritters"]],
+            "Main course": [["Paneer butter masala", "Soft paneer in tomato and cashew gravy"], ["Chicken curry", "Slow cooked with home-ground spices"], ["Vegetable biryani", "Fragrant layered rice served with raita"]],
+            "Desserts and drinks": [["Gulab jamun", "Warm dumplings in cardamom syrup"], ["Filter coffee", "Strong and frothy, in a steel tumbler"], ["Mango lassi", "Thick yoghurt blended with ripe mango"]]
+        };
+        document.getElementById("list").innerHTML = Object.entries(menu).map(([h, items]) => `<div class="box"><h2>${h}</h2>${items.map(d => `<p><strong>${d[0]}</strong><br>${d[1]}</p>`).join("")}</div>`).join("");
+        function route() {
+            const p = ["menu", "location"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+            document.querySelectorAll("[data-page]").forEach(e => e.hidden = e.dataset.page !== p);
+            document.querySelectorAll("nav a").forEach(a => a.hash === "#" + p ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+            scrollTo(0, 0)
+        }
+        addEventListener("hashchange", route); route();
+    </script>
+</body>
+
+</html>
